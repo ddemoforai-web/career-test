@@ -17,7 +17,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #f5a524;outline-offse
 .bar{height:10px;background:#e6ecfa;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#1656c4,#7b4fe0);border-radius:9px;transition:width .4s}.row .bar i{animation:grow .9s ease both}@keyframes grow{from{width:0}}
 .row{margin:13px 0}.row span{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:5px}small{color:#5a6b8c}h2{margin:6px 0 10px;line-height:1.3}h3{margin:22px 0 6px}
 .ring{width:170px;height:170px;border-radius:50%;margin:12px auto;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#e6ecfa 0)}.ring b{width:132px;height:132px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:40px;color:#10203f}
-.fl{display:block;font-weight:700;margin-top:12px}.fl input{margin-top:4px;font-weight:400}.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0 0}.ok input{width:20px;height:20px;flex:0 0 20px;margin-top:2px}.err{color:#b3261e;font-weight:700;margin:10px 0 0;min-height:1px}[hidden]{display:none!important}.center{text-align:center}svg{display:block;width:100%;max-width:340px;margin:8px auto}
+.fl{display:block;font-weight:700;margin-top:12px}.fl input{margin-top:4px;font-weight:400}.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0 0}.ok input{width:20px;height:20px;flex:0 0 20px;margin-top:2px}.err{color:#b3261e;font-weight:700;margin:10px 0 0;min-height:1px}[hidden]{display:none!important}summary{cursor:pointer;color:#1656c4;font-weight:700;font-size:13px}ul{text-align:left;padding-left:20px}li{margin:4px 0}.center{text-align:center}svg{display:block;width:100%;max-width:340px;margin:8px auto}
 input{width:100%;padding:14px;border:2px solid #dbe4f7;border-radius:14px;font:inherit}
 .cta{background:linear-gradient(135deg,#07173f,#1c3f9e);color:#fff;text-align:center}.wa{background:#25d366;color:#06351a}.alt{background:#fff;color:#0b2a66}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -36,12 +36,12 @@ const c2=el("div",null,"card center");c2.append(el("h2","Not sure yet? 🧭"),el
 const c3=el("div",null,"card");c3.append(el("h3","Thinking of another course?"));c3.firstChild.style.marginTop="0";const f=el("input");f.type="text";f.maxLength=60;f.placeholder="Type the course name";f.setAttribute("aria-label","Course name");
 const g=el("button","Continue with this course");g.onclick=()=>{const v=f.value.trim();if(!v){f.focus();return}const l=v.toLowerCase(),M=[["ds",/data sci|agentic/],["ba",/business analy/],["da",/data analy/],["lo",/logistic|supply/],["fin",/cbfa|financial analy/],["acc",/cpat|account|taxation/]].find(x=>x[1].test(l));if(M)pick=M[0];else typed=v;intro()};
 f.onkeydown=e=>{if(e.key=="Enter")g.click()};c3.append(f,g);m.append(c3)}
-function intro(){const N=pick?55:50;mode(true);m.innerHTML="";const c=el("div",null,"card");c.append(el("h2",pick?"Is "+D.T[pick].n+" right for you?":"Let us find your course"));
-if(typed)c.append(el("p","We do not have a separate check for \""+typed+"\" yet. This test will show your interests, abilities and the courses of ours that match you."));
+function intro(){const N=pick||typed?55:50;mode(true);m.innerHTML="";const c=el("div",null,"card");c.append(el("h2",pick?"Is "+D.T[pick].n+" right for you?":typed?"Is "+typed+" right for you?":"Let us find your course"));
+if(typed)c.append(el("p",other()?"We will check how well "+typed+" suits you, and compare it with our courses.":"We will check your interest in "+typed+". We cannot judge the abilities it needs."));
 c.append(el("p",N+" short questions, about 15 minutes."),el("p","Answer honestly. Nobody is judging you."));
 const w=el("small","No login. At the end, we ask your name and mobile number before showing your result. Based on John Holland's RIASEC model of career interests. The questions are our own and have not been scientifically validated, so use the result to start a discussion, not as a final decision.");const p=el("p");p.append(w);c.append(p);
 const go=el("button","Start the test");go.id="go";go.onclick=begin;const bk=el("button","Change my choice","quiet");bk.onclick=start;c.append(go,bk);m.append(c);scrollTo(0,0)}
-function begin(){const L=[["I would enjoy it",2,"😍"],["Maybe",1,"🤔"],["Not for me",0,"🙅"]],items=sh(R.flatMap(k=>D.I[k].map(t=>({t,h:k,o:L}))));q=[...sh(D.A.map(a=>({s:a[0],t:a[1],o:sh([[a[2],1],...a[3].map(w=>[w,0])])}))),...items,...(pick?D.Q[pick].map(t=>({t,c:1,o:L})):[])];i=0;ans=[];lock=false;show();scrollTo(0,0)}
+function begin(){const L=[["I would enjoy it",2,"😍"],["Maybe",1,"🤔"],["Not for me",0,"🙅"]],items=sh(R.flatMap(k=>D.I[k].map(t=>({t,h:k,o:L}))));q=[...sh(D.A.map(a=>({s:a[0],t:a[1],o:sh([[a[2],1],...a[3].map(w=>[w,0])])}))),...items,...(pick?D.Q[pick]:typed?(other()?other()[3]:generic()):[]).map(t=>({t,c:1,o:L}))];i=0;ans=[];lock=false;show();scrollTo(0,0)}
 function show(){const Q=q[i];mode(true);m.innerHTML="";const c=el("div",null,"card"),pc=Math.round(i/q.length*100);
 const top=el("div",null,"top");top.append(el("span","Question "+(i+1)+" of "+q.length),el("span",pc+"% done"));c.append(top);c.insertAdjacentHTML("beforeend",'<div class="bar"><i style="width:'+pc+'%"></i></div>');
 c.append(el("span",Q.s?"🧠 Part 1: Your abilities":Q.c?"🎯 Part 3: About your chosen course":"❤️ Part 2: Would you enjoy this?","tag"),el("h2",Q.t,"q"));
@@ -64,6 +64,37 @@ const c=el("div",null,"card center");c.append(el("h2","One last step: confirm yo
 const a=el("a","Send on WhatsApp","btn wa");a.id="wago";a.target="_blank";a.rel="noopener";a.href="https://wa.me/917907893192?text="+encodeURIComponent("Hi Route, please confirm my number.\nName: "+who.n+"\nMobile: "+who.m+"\nCode: "+code);
 const g=el("button","I have sent it. Show my result");g.id="done";g.hidden=true;g.onclick=()=>{c.remove();cards.forEach(x=>x.hidden=false);scrollTo(0,0)};a.addEventListener("click",()=>{g.hidden=false});
 c.append(a,g,el("small","Your code: "+code));m.prepend(c);scrollTo(0,0)}
+const O=[
+[/\bhr\b|h\.r|human res/,"SEC",{ver:.4,det:.3,log:.3},["Listening to an employee's problem and helping to solve it","Interviewing people and choosing the right person","Planning a training day for a team","Keeping leave, attendance and salary records correct","Staying calm and fair when two people disagree"]],
+[/market/,"EAS",{ver:.4,data:.3,log:.3},["Writing a message that makes people want to buy","Planning posts and ads for a brand","Checking which advertisement brought more customers","Talking to customers to learn what they like","Trying a new idea when a campaign fails"]],
+[/design|animation|vfx|multimedia/,"ARI",{det:.5,log:.2,ver:.3},["Drawing or designing for many hours","Changing a design again after feedback","Choosing colours, shapes and letters carefully","Learning design software","Turning a client's idea into a picture"]],
+[/teach|b\.? ?ed\b|montessori/,"SAE",{ver:.5,log:.3,det:.2},["Explaining the same thing patiently in different ways","Standing in front of a class every day","Preparing lessons and activities","Noticing which student needs help","Correcting answer papers carefully"]],
+[/nurs|mbbs|medic|pharm|paramed|physio|lab tech/,"ISR",{det:.5,log:.3,ver:.2},["Caring for a sick person","Studying how the human body works","Following safety steps exactly","Working shifts, sometimes at night","Staying calm in an emergency"]],
+[/software|coding|program|full ?stack|web ?dev|computer|\bbca\b|\bmca\b|cyber/,"IRC",{log:.5,det:.3,num:.2},["Writing code for many hours","Finding why a program is not working","Learning new tools again and again","Solving puzzles step by step","Building an app or website"]],
+[/mechanic|civil|electric|engineer|automobile/,"RIC",{num:.4,log:.4,det:.2},["Understanding how machines or buildings work","Working at a site or workshop","Using maths to solve a practical problem","Repairing or assembling things","Reading technical drawings"]],
+[/\blaw\b|llb|llm/,"EIS",{ver:.5,log:.4,det:.1},["Reading long documents carefully","Arguing a point with clear reasons","Learning many rules and cases","Speaking in front of others","Helping someone with a dispute"]],
+[/hotel|culinary|chef|catering|aviation|cabin crew|airport|hostess|tourism/,"SER",{ver:.4,det:.4,log:.2},["Serving guests politely all day","Standing and moving for long hours","Working on weekends and holidays","Keeping things neat and on time","Handling an unhappy customer calmly"]],
+[/\bmba\b|\bbba\b|management|entrepreneur|business admin/,"ECS",{ver:.3,num:.3,log:.4},["Leading a team to finish work on time","Making a decision when information is incomplete","Planning a budget","Selling an idea to other people","Taking responsibility when something goes wrong"]]];
+const other=()=>typed?O.find(x=>x[0].test(typed.toLowerCase())):null;
+const generic=()=>["I know what people in "+typed+" do every day, and I would enjoy it","I would study the subjects in "+typed+" even when they are hard","I have spent my own time learning something about "+typed,"I would still choose "+typed+" if my friends chose something else","I can picture myself doing this work five years from now"];
+function reasons(hs,w,flat,top,ci){const u=el("ul"),li=t=>u.append(el("li",t)),ks=Object.keys(w),good=ks.filter(k=>sk[k]>=3).map(k=>S[k]),weak=ks.filter(k=>sk[k]<3).map(k=>S[k]);
+if(ci!=null)li(ci>=70?"You liked most of its daily tasks.":ci>=50?"You liked only some of its daily tasks.":"You did not like many of its daily tasks.");
+if(!flat){const m3=[...hs].filter(h=>top.slice(0,3).includes(h)).map(h=>H[h][0]+" (you like "+H[h][1]+")");li(m3.length?(m3.length>1?"Your personality matches it: ":"One part of your personality matches it: ")+m3.join(", ")+".":"It suits "+[...hs].map(h=>H[h][0]).join(", ")+" people, which are not your top types.")}
+if(good.length)li("Your strengths that help here: "+good.join(", ")+".");if(weak.length)li("It also needs these, which are not strong yet: "+weak.join(", ")+".");return u}
+function typedCard(c,sc,flat,top){const o=other(),name=typed,c10=cs*10,[bk,bv]=sc[0],B=D.T[bk];c.className="card";c.append(el("small","🎉 Your chosen course"));
+const word=p=>p>=70?"suits you":p>=50?"can suit you, with some work":"may not be the best fit";
+if(!o){c.append(el("h2",name+": your interest is "+c10+"%"));ring(c,c10);c.append(el("p",c10>=70?"You seem keen on this course.":c10>=50?"You have some interest. Find out more before you decide.":"Your interest looks low right now. Think again before you join."),el("p","We do not know this course well enough to judge your abilities for it. Please ask a counsellor."));
+if(!flat)c.append(el("p","From our courses, your best match is "+B.n+" ("+bv+"%)."));return "Typed course interest "+c10+"%. "}
+const [,hs,w,]=o;let ap=0,f=0;for(const s in w)ap+=w[s]*sk[s]/4;[...hs].forEach((h,j)=>f+=(3-j)*int[h]/10);f/=6;
+const P=Math.round(100*(flat?.5*cs/10+.5*ap:.35*cs/10+.35*ap+.3*f)),gen=Math.round(100*(.6*f+.4*ap));
+c.append(el("h2",name+": "+P+"% suited to you"));ring(c,P);c.append(el("p",name+" "+word(P)+"."));
+c.append(el("h3","Why?"));row(c,"Your interest in the daily work",c10+"%",c10);row(c,"Abilities it needs",Math.round(ap*100)+"%",Math.round(ap*100));if(!flat)row(c,"Match with your personality type",Math.round(f*100)+"%",Math.round(f*100));
+c.append(reasons(hs,w,flat,top,c10));
+c.append(el("h3","Which is better for you?"));
+if(flat)c.append(el("p","Your interests are still open, so we cannot compare courses fairly yet."));
+else{c.append(el("small","The same general test for both (interest types and abilities)."));row(c,name,gen+"%",gen);row(c,B.n,bv+"%",bv);if(bv-gen>=8){c.append(el("p","Why "+B.n+"?"),reasons(B.h,B.w,flat,top,null))}
+c.append(el("p",P<50&&bv<50?"Neither is a strong match yet. "+(bv-gen>=8?B.n+" is a little closer. ":"")+"Talk to a counsellor before you choose.":bv-gen>=8?B.n+" looks like a better choice for you than "+name+".":P<50?"Neither is a strong match yet. Talk to a counsellor before you choose.":gen-bv>=8?name+" is a better choice for you than our courses.":name+" and "+B.n+" match you about equally. Choose the daily work you enjoy more."))}
+return "Typed course "+P+"% suited. "}
 function score(){cs=0;sk={num:0,log:0,data:0,det:0,ver:0};int={R:0,I:0,A:0,S:0,E:0,C:0};q.forEach((Q,n)=>{const v=Q.o[ans[n]][1];if(Q.s)sk[Q.s]+=v;else if(Q.c)cs+=v;else int[Q.h]+=v})}
 function ring(c,p){const r=el("div",null,"ring");r.style.setProperty("--p",p);r.style.setProperty("--c",p>=70?"#16a34a":p>=50?"#e08a00":"#d9534f");r.append(el("b",p+"%"));c.append(r)}
 function radar(c){const pt=(j,v)=>{const a=Math.PI/3*j-Math.PI/2;return[(170+v*Math.cos(a)).toFixed(1),(140+v*Math.sin(a)).toFixed(1)]},poly=f=>R.map((k,j)=>pt(j,f(k)).join(",")).join(" ");
@@ -72,16 +103,17 @@ h+='<polygon points="'+poly(k=>int[k]*10)+'" fill="#6a3fd04d" stroke="#5a3fd0" s
 function row(c,a,b,p){const r=el("div",null,"row"),s=el("span");s.append(el("b",a),el("b",b));r.append(s);if(p!=null)r.insertAdjacentHTML("beforeend",'<div class="bar"><i style="width:'+p+'%"></i></div>');c.append(r)}
 function result(){score();mode(true);const top=[...R].sort((x,y)=>int[y]-int[x]),code=top.slice(0,3),flat=int[top[0]]-int[top[5]]<=2;
 const sc=K.map(k=>{let a=0,f=0;for(const s in D.T[k].w)a+=D.T[k].w[s]*sk[s]/4;[...D.T[k].h].forEach((h,j)=>f+=(3-j)*int[h]/10);return[k,Math.round(100*(.6*f/6+.4*a))]}).sort((x,y)=>y[1]-x[1]);
-const [b,n]=sc,T=D.T[b[0]],other=!flat&&"AS".includes(top[0]);m.innerHTML="";let mine="";
+const [b,n]=sc,T=D.T[b[0]],mismatch=!flat&&"AS".includes(top[0]);m.innerHTML="";let mine="";
 let c=el("div",null,"card");
 const ks=Object.keys(S),mx=Math.max(...ks.map(k=>sk[k])),mn=Math.min(...ks.map(k=>sk[k])),names=v=>ks.filter(k=>sk[k]==v).map(k=>S[k]).join(", ");
-if(!pick){c.className="card center";c.append(el("small","🎉 Your best match"),el("h2",flat?"Keep exploring":T.n));if(!flat&&!other){ring(c,b[1]);c.append(el("p",T.d))}else c.append(el("p","See your full picture below before you decide."));m.append(c);c=el("div",null,"card")}
+if(typed&&!pick){mine=typedCard(c,sc,flat,top);m.append(c);c=el("div",null,"card")}
+if(!pick&&!typed){c.className="card center";c.append(el("small","🎉 Your best match"),el("h2",flat?"Keep exploring":T.n));if(!flat&&!mismatch){ring(c,b[1]);c.append(el("p",T.d),el("h3","Why it matches you"),reasons(T.h,T.w,flat,top,null))}else c.append(el("p","See your full picture below before you decide."));m.append(c);c=el("div",null,"card")}
 if(pick){const x=D.T[pick];let ap=0,f=0;for(const s in x.w)ap+=x.w[s]*sk[s]/4;[...x.h].forEach((h,j)=>f+=(3-j)*int[h]/10);f/=6;
 const P=Math.round(100*(flat?.5*cs/10+.5*ap:.35*cs/10+.35*ap+.3*f)),gen=sc.find(v=>v[0]==pick)[1];
 mine="Chosen course "+P+"% suited. ";
 c.append(el("small","🎉 Your chosen course"),el("h2",x.n+": "+P+"% suited to you"));ring(c,P);c.append(el("p",P>=70?"This looks like a good choice for you.":P>=50?"You can do this course. Work on the weaker areas below.":"Please think again and talk to a counsellor before you join."));
 row(c,"Interest in the daily work",cs*10+"%",cs*10);row(c,"Abilities this course needs",Math.round(ap*100)+"%",Math.round(ap*100));if(!flat)row(c,"Match with your personality type",Math.round(f*100)+"%",Math.round(f*100));
-const weak=Object.keys(x.w).filter(s=>sk[s]<3).map(s=>S[s]);if(weak.length)c.append(el("p","Improve these before or during the course: "+weak.join(", ")+"."));
+c.append(el("h3",P>=50?"Why it matches you":"Why it may not match you"),reasons(x.h,x.w,flat,top,cs*10));
 if(b[0]!=pick&&b[1]-gen>=8)c.append(el("p","Also look at "+D.T[b[0]].n+". On the general test it matched you "+b[1]+"%, and your chosen course "+gen+"%."));
 c.append(el("h3","Your first 3 steps"));const o=el("ol");x.s.forEach(y=>o.append(el("li",y)));c.append(o);m.append(c);c=el("div",null,"card")}
 c.append(el("h2","This is you, today"));
@@ -96,14 +128,14 @@ if(int[top[2]]==int[top[3]])c.append(el("p","Note: some types have equal scores,
 c.append(el("h3","Your six interest scores"));radar(c);R.forEach(k=>row(c,H[k][0]+" ("+k+")",int[k]+" / 10",int[k]*10));
 c.append(el("h3","Your aptitude"));for(const s in S)row(c,S[s],sk[s]+" / 4",sk[s]*25);m.append(c);
 c=el("div",null,"card");c.append(el("h2",pick?"Compare with all courses (general test)":"How well each course matches you"));
-if(other)c.append(el("p","Your strongest interest is "+H[top[0]][0]+". These courses may not be your best fit, so also explore careers such as: "+H[top[0]][2]+"."));
-sc.forEach(([k,v],j)=>row(c,(j+1)+". "+D.T[k].n,v+"%",v));
+if(mismatch)c.append(el("p","Your strongest interest is "+H[top[0]][0]+". These courses may not be your best fit, so also explore careers such as: "+H[top[0]][2]+"."));
+sc.forEach(([k,v],j)=>{row(c,(j+1)+". "+D.T[k].n,v+"%",v);const d=el("details");d.append(el("summary","Why this score?"),reasons(D.T[k].h,D.T[k].w,flat,top,null));c.append(d)});
 c.append(el("p","The percentage shows how closely your answers match each course in this test. It is not your chance of passing or getting a job (60% interest, 40% aptitude)."));
-if(!flat&&!pick){c.append(el("h3","Your top 3"));sc.slice(0,3).forEach(([k,v])=>{const x=D.T[k];c.append(el("h3",x.n+": "+v+"%"),el("p",x.d));const o=el("ol");x.s.forEach(y=>o.append(el("li",y)));c.append(o)})}
+if(!flat&&!pick&&!typed){c.append(el("h3","Your top 3"));sc.slice(0,3).forEach(([k,v])=>{const x=D.T[k];c.append(el("h3",x.n+": "+v+"%"),el("p",x.d));const o=el("ol");x.s.forEach(y=>o.append(el("li",y)));c.append(o)})}
 m.append(c);
 const code4="RT-"+Math.floor(1000+Math.random()*9000);
 send("WhatsApp code "+code4+". "+mine+"Holland code: "+(flat?"not clear":code.join("")+". Top match: "+T.n+" "+b[1]+"%"));
-const t=el("div",null,"card cta");t.append(el("h2","Want help getting there?"),el("p",pick?"Talk to our team about the "+D.T[pick].p+".":flat||other?"Talk to our team before you choose a course.":"Join our "+T.p+"."));
+const t=el("div",null,"card cta");t.append(el("h2","Want help getting there?"),el("p",pick?"Talk to our team about the "+D.T[pick].p+".":typed||flat||mismatch?"Talk to our team before you choose a course.":"Join our "+T.p+"."));
 const link=(x,h,c)=>{const a=el("a",x,"btn "+c);a.href=h;a.target="_blank";a.rel="noopener";t.append(a)};
 link("Talk to us on WhatsApp","https://wa.me/917907893192?text="+encodeURIComponent("Hi, I took the Career Aptitude Test."+(pick?" Course I am planning: "+D.T[pick].n+".":typed?" Course I am planning: "+typed+".":"")+" My Holland code: "+(flat?"not clear":code.join(""))+(flat?"":". Top match: "+T.n+" ("+b[1]+"%)")+". I would like guidance."),"wa");
 link("Share this test with a friend","https://wa.me/?text="+encodeURIComponent("I took this self-discovery test"+(flat?"":" and my Holland code is "+code.join(""))+". What is yours? "+location.href.split("?")[0]),"alt");
