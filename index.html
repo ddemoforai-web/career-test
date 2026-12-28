@@ -17,7 +17,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #f5a524;outline-offse
 .bar{height:10px;background:#e6ecfa;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#1656c4,#7b4fe0);border-radius:9px;transition:width .4s}.row .bar i{animation:grow .9s ease both}@keyframes grow{from{width:0}}
 .row{margin:13px 0}.row span{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:5px}small{color:#5a6b8c}h2{margin:6px 0 10px;line-height:1.3}h3{margin:22px 0 6px}
 .ring{width:170px;height:170px;border-radius:50%;margin:12px auto;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#e6ecfa 0)}.ring b{width:132px;height:132px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:40px;color:#10203f}
-.fl{display:block;font-weight:700;margin-top:12px}.fl input{margin-top:4px;font-weight:400}.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0 0}.ok input{width:20px;height:20px;flex:0 0 20px;margin-top:2px}.err{color:#b3261e;font-weight:700;margin:10px 0 0;min-height:1px}.center{text-align:center}svg{display:block;width:100%;max-width:340px;margin:8px auto}
+.fl{display:block;font-weight:700;margin-top:12px}.fl input{margin-top:4px;font-weight:400}.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0 0}.ok input{width:20px;height:20px;flex:0 0 20px;margin-top:2px}.err{color:#b3261e;font-weight:700;margin:10px 0 0;min-height:1px}[hidden]{display:none!important}.center{text-align:center}svg{display:block;width:100%;max-width:340px;margin:8px auto}
 input{width:100%;padding:14px;border:2px solid #dbe4f7;border-radius:14px;font:inherit}
 .cta{background:linear-gradient(135deg,#07173f,#1c3f9e);color:#fff;text-align:center}.wa{background:#25d366;color:#06351a}.alt{background:#fff;color:#0b2a66}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -59,6 +59,11 @@ const e=el("p",null,"err");e.setAttribute("role","alert");const g=el("button","S
 g.onclick=()=>{const name=n.value.trim(),num=phone(t.value);if(name.length<2){e.textContent="Please type your name.";n.focus();return}if(!num){e.textContent="Please type a correct 10-digit mobile number.";t.focus();return}if(!k.checked){e.textContent="Please tick the box to continue.";k.focus();return}who={n:name,m:num};result();scrollTo(0,0)};
 [n,t].forEach(x=>x.onkeydown=ev=>{if(ev.key=="Enter")g.click()});
 const bk=el("button","← Back","quiet");bk.onclick=()=>{who={n:n.value,m:t.value};i=q.length-1;show()};c.append(e,g,bk);m.append(c);scrollTo(0,0)}
+function gate(code){const cards=[...m.children];cards.forEach(x=>x.hidden=true);
+const c=el("div",null,"card center");c.append(el("h2","One last step: confirm your number 📲"),el("p","Send us the ready-made message on WhatsApp from your number "+who.m+". Just press send, then come back here."));
+const a=el("a","Send on WhatsApp","btn wa");a.id="wago";a.target="_blank";a.rel="noopener";a.href="https://wa.me/917907893192?text="+encodeURIComponent("Hi Route, please confirm my number.\nName: "+who.n+"\nMobile: "+who.m+"\nCode: "+code);
+const g=el("button","I have sent it. Show my result");g.id="done";g.hidden=true;g.onclick=()=>{c.remove();cards.forEach(x=>x.hidden=false);scrollTo(0,0)};a.addEventListener("click",()=>{g.hidden=false});
+c.append(a,g,el("small","Your code: "+code));m.prepend(c);scrollTo(0,0)}
 function score(){cs=0;sk={num:0,log:0,data:0,det:0,ver:0};int={R:0,I:0,A:0,S:0,E:0,C:0};q.forEach((Q,n)=>{const v=Q.o[ans[n]][1];if(Q.s)sk[Q.s]+=v;else if(Q.c)cs+=v;else int[Q.h]+=v})}
 function ring(c,p){const r=el("div",null,"ring");r.style.setProperty("--p",p);r.style.setProperty("--c",p>=70?"#16a34a":p>=50?"#e08a00":"#d9534f");r.append(el("b",p+"%"));c.append(r)}
 function radar(c){const pt=(j,v)=>{const a=Math.PI/3*j-Math.PI/2;return[(170+v*Math.cos(a)).toFixed(1),(140+v*Math.sin(a)).toFixed(1)]},poly=f=>R.map((k,j)=>pt(j,f(k)).join(",")).join(" ");
@@ -96,13 +101,14 @@ sc.forEach(([k,v],j)=>row(c,(j+1)+". "+D.T[k].n,v+"%",v));
 c.append(el("p","The percentage shows how closely your answers match each course in this test. It is not your chance of passing or getting a job (60% interest, 40% aptitude)."));
 if(!flat&&!pick){c.append(el("h3","Your top 3"));sc.slice(0,3).forEach(([k,v])=>{const x=D.T[k];c.append(el("h3",x.n+": "+v+"%"),el("p",x.d));const o=el("ol");x.s.forEach(y=>o.append(el("li",y)));c.append(o)})}
 m.append(c);
-send(mine+"Holland code: "+(flat?"not clear":code.join("")+". Top match: "+T.n+" "+b[1]+"%"));
+const code4="RT-"+Math.floor(1000+Math.random()*9000);
+send("WhatsApp code "+code4+". "+mine+"Holland code: "+(flat?"not clear":code.join("")+". Top match: "+T.n+" "+b[1]+"%"));
 const t=el("div",null,"card cta");t.append(el("h2","Want help getting there?"),el("p",pick?"Talk to our team about the "+D.T[pick].p+".":flat||other?"Talk to our team before you choose a course.":"Join our "+T.p+"."));
 const link=(x,h,c)=>{const a=el("a",x,"btn "+c);a.href=h;a.target="_blank";a.rel="noopener";t.append(a)};
 link("Talk to us on WhatsApp","https://wa.me/917907893192?text="+encodeURIComponent("Hi, I took the Career Aptitude Test."+(pick?" Course I am planning: "+D.T[pick].n+".":typed?" Course I am planning: "+typed+".":"")+" My Holland code: "+(flat?"not clear":code.join(""))+(flat?"":". Top match: "+T.n+" ("+b[1]+"%)")+". I would like guidance."),"wa");
 link("Share this test with a friend","https://wa.me/?text="+encodeURIComponent("I took this self-discovery test"+(flat?"":" and my Holland code is "+code.join(""))+". What is yours? "+location.href.split("?")[0]),"alt");
 link("Visit routesacademy.com","https://routesacademy.com","alt");
 t.append(el("p","Tower 1, 6th Floor, HiLite Business Park, Calicut"));m.append(t);
-const r=el("button","Take the test again");r.onclick=()=>{start();scrollTo(0,0)};m.append(r)}
+const r=el("button","Take the test again");r.onclick=()=>{start();scrollTo(0,0)};m.append(r);gate(code4)}
 start();
 </script></body></html>
