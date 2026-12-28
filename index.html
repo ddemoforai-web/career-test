@@ -17,7 +17,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #f5a524;outline-offse
 .bar{height:10px;background:#e6ecfa;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#1656c4,#7b4fe0);border-radius:9px;transition:width .4s}.row .bar i{animation:grow .9s ease both}@keyframes grow{from{width:0}}
 .row{margin:13px 0}.row span{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:5px}small{color:#5a6b8c}h2{margin:6px 0 10px;line-height:1.3}h3{margin:22px 0 6px}
 .ring{width:170px;height:170px;border-radius:50%;margin:12px auto;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#e6ecfa 0)}.ring b{width:132px;height:132px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:40px;color:#10203f}
-.center{text-align:center}svg{display:block;width:100%;max-width:340px;margin:8px auto}
+.fl{display:block;font-weight:700;margin-top:12px}.fl input{margin-top:4px;font-weight:400}.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0 0}.ok input{width:20px;height:20px;flex:0 0 20px;margin-top:2px}.err{color:#b3261e;font-weight:700;margin:10px 0 0;min-height:1px}.center{text-align:center}svg{display:block;width:100%;max-width:340px;margin:8px auto}
 input{width:100%;padding:14px;border:2px solid #dbe4f7;border-radius:14px;font:inherit}
 .cta{background:linear-gradient(135deg,#07173f,#1c3f9e);color:#fff;text-align:center}.wa{background:#25d366;color:#06351a}.alt{background:#fff;color:#0b2a66}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -39,14 +39,26 @@ f.onkeydown=e=>{if(e.key=="Enter")g.click()};c3.append(f,g);m.append(c3)}
 function intro(){const N=pick?55:50;mode(true);m.innerHTML="";const c=el("div",null,"card");c.append(el("h2",pick?"Is "+D.T[pick].n+" right for you?":"Let us find your course"));
 if(typed)c.append(el("p","We do not have a separate check for \""+typed+"\" yet. This test will show your interests, abilities and the courses of ours that match you."));
 c.append(el("p",N+" short questions, about 15 minutes."),el("p","Answer honestly. Nobody is judging you."));
-const w=el("small","No login. Nothing is saved. Based on John Holland's RIASEC model of career interests. The questions are our own and have not been scientifically validated, so use the result to start a discussion, not as a final decision.");const p=el("p");p.append(w);c.append(p);
+const w=el("small","No login. At the end, we ask your name and mobile number before showing your result. Based on John Holland's RIASEC model of career interests. The questions are our own and have not been scientifically validated, so use the result to start a discussion, not as a final decision.");const p=el("p");p.append(w);c.append(p);
 const go=el("button","Start the test");go.id="go";go.onclick=begin;const bk=el("button","Change my choice","quiet");bk.onclick=start;c.append(go,bk);m.append(c);scrollTo(0,0)}
 function begin(){const L=[["I would enjoy it",2,"😍"],["Maybe",1,"🤔"],["Not for me",0,"🙅"]],items=sh(R.flatMap(k=>D.I[k].map(t=>({t,h:k,o:L}))));q=[...sh(D.A.map(a=>({s:a[0],t:a[1],o:sh([[a[2],1],...a[3].map(w=>[w,0])])}))),...items,...(pick?D.Q[pick].map(t=>({t,c:1,o:L})):[])];i=0;ans=[];lock=false;show();scrollTo(0,0)}
 function show(){const Q=q[i];mode(true);m.innerHTML="";const c=el("div",null,"card"),pc=Math.round(i/q.length*100);
 const top=el("div",null,"top");top.append(el("span","Question "+(i+1)+" of "+q.length),el("span",pc+"% done"));c.append(top);c.insertAdjacentHTML("beforeend",'<div class="bar"><i style="width:'+pc+'%"></i></div>');
 c.append(el("span",Q.s?"🧠 Part 1: Your abilities":Q.c?"🎯 Part 3: About your chosen course":"❤️ Part 2: Would you enjoy this?","tag"),el("h2",Q.t,"q"));
-Q.o.forEach((o,j)=>{const b=choice(Q.s?"ABCD"[j]:o[2],o[0]);if(ans[i]===j)b.classList.add("on");b.onclick=()=>{if(lock)return;lock=true;ans[i]=j;b.classList.add("on");const go=()=>{lock=false;i++;i<q.length?show():result();scrollTo(0,0)};calm?go():setTimeout(go,220)};c.append(b)});
+Q.o.forEach((o,j)=>{const b=choice(Q.s?"ABCD"[j]:o[2],o[0]);if(ans[i]===j)b.classList.add("on");b.onclick=()=>{if(lock)return;lock=true;ans[i]=j;b.classList.add("on");const go=()=>{lock=false;i++;i<q.length?show():details();scrollTo(0,0)};calm?go():setTimeout(go,220)};c.append(b)});
 if(i>0){const bk=el("button","← Back","quiet");bk.onclick=()=>{if(lock)return;i--;show()};c.append(bk)}m.append(c)}
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSc3Tuaz6cyPScfE_REpbwbpC4CzuBbW8OUKUvrt7wiXKEgVaA/formResponse";
+let who={n:"",m:""};
+function phone(v){const plus=v.trim().startsWith("+");let d=v.replace(/\D/g,"");if(d.length==12&&d.startsWith("91"))d=d.slice(2);else if(d.length==11&&d[0]=="0")d=d.slice(1);else if(plus&&!d.startsWith("91"))return /^\d{8,15}$/.test(d)?"+"+d:"";return /^[6-9]\d{9}$/.test(d)?d:""}
+function send(res){const b=new URLSearchParams({"entry.708122030":who.n,"entry.75329061":who.m,"entry.1950741955":pick?D.T[pick].n:typed||"Not sure yet","entry.576040368":res});fetch(FORM,{method:"POST",mode:"no-cors",keepalive:true,body:b}).catch(()=>{})}
+function details(){mode(true);m.innerHTML="";const c=el("div",null,"card");c.append(el("h2","Your result is ready 🎉"),el("p","Tell us who you are to see it."));
+const field=(label,type,val,auto)=>{const l=el("label",label,"fl"),x=el("input");x.type=type;x.value=val;x.autocomplete=auto;x.maxLength=60;l.append(x);c.append(l);return x};
+const n=field("Your name","text",who.n,"name"),t=field("Mobile number","tel",who.m,"tel");
+const l=el("label",null,"ok"),k=el("input");k.type="checkbox";l.append(k,el("span","I agree that Route Upskill Academy can save my name, number and result, and call or message me about courses. If I am under 18, I have asked a parent."));c.append(l);
+const e=el("p",null,"err");e.setAttribute("role","alert");const g=el("button","Show my result");g.id="see";
+g.onclick=()=>{const name=n.value.trim(),num=phone(t.value);if(name.length<2){e.textContent="Please type your name.";n.focus();return}if(!num){e.textContent="Please type a correct 10-digit mobile number.";t.focus();return}if(!k.checked){e.textContent="Please tick the box to continue.";k.focus();return}who={n:name,m:num};result();scrollTo(0,0)};
+[n,t].forEach(x=>x.onkeydown=ev=>{if(ev.key=="Enter")g.click()});
+const bk=el("button","← Back","quiet");bk.onclick=()=>{who={n:n.value,m:t.value};i=q.length-1;show()};c.append(e,g,bk);m.append(c);scrollTo(0,0)}
 function score(){cs=0;sk={num:0,log:0,data:0,det:0,ver:0};int={R:0,I:0,A:0,S:0,E:0,C:0};q.forEach((Q,n)=>{const v=Q.o[ans[n]][1];if(Q.s)sk[Q.s]+=v;else if(Q.c)cs+=v;else int[Q.h]+=v})}
 function ring(c,p){const r=el("div",null,"ring");r.style.setProperty("--p",p);r.style.setProperty("--c",p>=70?"#16a34a":p>=50?"#e08a00":"#d9534f");r.append(el("b",p+"%"));c.append(r)}
 function radar(c){const pt=(j,v)=>{const a=Math.PI/3*j-Math.PI/2;return[(170+v*Math.cos(a)).toFixed(1),(140+v*Math.sin(a)).toFixed(1)]},poly=f=>R.map((k,j)=>pt(j,f(k)).join(",")).join(" ");
@@ -55,12 +67,13 @@ h+='<polygon points="'+poly(k=>int[k]*10)+'" fill="#6a3fd04d" stroke="#5a3fd0" s
 function row(c,a,b,p){const r=el("div",null,"row"),s=el("span");s.append(el("b",a),el("b",b));r.append(s);if(p!=null)r.insertAdjacentHTML("beforeend",'<div class="bar"><i style="width:'+p+'%"></i></div>');c.append(r)}
 function result(){score();mode(true);const top=[...R].sort((x,y)=>int[y]-int[x]),code=top.slice(0,3),flat=int[top[0]]-int[top[5]]<=2;
 const sc=K.map(k=>{let a=0,f=0;for(const s in D.T[k].w)a+=D.T[k].w[s]*sk[s]/4;[...D.T[k].h].forEach((h,j)=>f+=(3-j)*int[h]/10);return[k,Math.round(100*(.6*f/6+.4*a))]}).sort((x,y)=>y[1]-x[1]);
-const [b,n]=sc,T=D.T[b[0]],other=!flat&&"AS".includes(top[0]);m.innerHTML="";
+const [b,n]=sc,T=D.T[b[0]],other=!flat&&"AS".includes(top[0]);m.innerHTML="";let mine="";
 let c=el("div",null,"card");
 const ks=Object.keys(S),mx=Math.max(...ks.map(k=>sk[k])),mn=Math.min(...ks.map(k=>sk[k])),names=v=>ks.filter(k=>sk[k]==v).map(k=>S[k]).join(", ");
 if(!pick){c.className="card center";c.append(el("small","🎉 Your best match"),el("h2",flat?"Keep exploring":T.n));if(!flat&&!other){ring(c,b[1]);c.append(el("p",T.d))}else c.append(el("p","See your full picture below before you decide."));m.append(c);c=el("div",null,"card")}
 if(pick){const x=D.T[pick];let ap=0,f=0;for(const s in x.w)ap+=x.w[s]*sk[s]/4;[...x.h].forEach((h,j)=>f+=(3-j)*int[h]/10);f/=6;
 const P=Math.round(100*(flat?.5*cs/10+.5*ap:.35*cs/10+.35*ap+.3*f)),gen=sc.find(v=>v[0]==pick)[1];
+mine="Chosen course "+P+"% suited. ";
 c.append(el("small","🎉 Your chosen course"),el("h2",x.n+": "+P+"% suited to you"));ring(c,P);c.append(el("p",P>=70?"This looks like a good choice for you.":P>=50?"You can do this course. Work on the weaker areas below.":"Please think again and talk to a counsellor before you join."));
 row(c,"Interest in the daily work",cs*10+"%",cs*10);row(c,"Abilities this course needs",Math.round(ap*100)+"%",Math.round(ap*100));if(!flat)row(c,"Match with your personality type",Math.round(f*100)+"%",Math.round(f*100));
 const weak=Object.keys(x.w).filter(s=>sk[s]<3).map(s=>S[s]);if(weak.length)c.append(el("p","Improve these before or during the course: "+weak.join(", ")+"."));
@@ -83,6 +96,7 @@ sc.forEach(([k,v],j)=>row(c,(j+1)+". "+D.T[k].n,v+"%",v));
 c.append(el("p","The percentage shows how closely your answers match each course in this test. It is not your chance of passing or getting a job (60% interest, 40% aptitude)."));
 if(!flat&&!pick){c.append(el("h3","Your top 3"));sc.slice(0,3).forEach(([k,v])=>{const x=D.T[k];c.append(el("h3",x.n+": "+v+"%"),el("p",x.d));const o=el("ol");x.s.forEach(y=>o.append(el("li",y)));c.append(o)})}
 m.append(c);
+send(mine+"Holland code: "+(flat?"not clear":code.join("")+". Top match: "+T.n+" "+b[1]+"%"));
 const t=el("div",null,"card cta");t.append(el("h2","Want help getting there?"),el("p",pick?"Talk to our team about the "+D.T[pick].p+".":flat||other?"Talk to our team before you choose a course.":"Join our "+T.p+"."));
 const link=(x,h,c)=>{const a=el("a",x,"btn "+c);a.href=h;a.target="_blank";a.rel="noopener";t.append(a)};
 link("Talk to us on WhatsApp","https://wa.me/917907893192?text="+encodeURIComponent("Hi, I took the Career Aptitude Test."+(pick?" Course I am planning: "+D.T[pick].n+".":typed?" Course I am planning: "+typed+".":"")+" My Holland code: "+(flat?"not clear":code.join(""))+(flat?"":". Top match: "+T.n+" ("+b[1]+"%)")+". I would like guidance."),"wa");
